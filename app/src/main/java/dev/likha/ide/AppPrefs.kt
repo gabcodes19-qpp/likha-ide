@@ -24,6 +24,19 @@ class AppPrefs(context: Context) {
         get() = prefs.getFloat(KEY_FONT_SP, DEFAULT_FONT_SP).coerceIn(MIN_FONT_SP, MAX_FONT_SP)
         set(value) = prefs.edit().putFloat(KEY_FONT_SP, value.coerceIn(MIN_FONT_SP, MAX_FONT_SP)).apply()
 
+    var autoCheckUpdates: Boolean
+        get() = prefs.getBoolean(KEY_UPDATE_AUTO, true)
+        set(value) = prefs.edit().putBoolean(KEY_UPDATE_AUTO, value).apply()
+
+    var lastUpdateCheck: Long
+        get() = prefs.getLong(KEY_UPDATE_LAST_CHECK, 0L)
+        set(value) = prefs.edit().putLong(KEY_UPDATE_LAST_CHECK, value).apply()
+
+    /** Version the user asked not to be reminded about again. */
+    var skippedUpdate: String
+        get() = prefs.getString(KEY_UPDATE_SKIPPED, "").orEmpty()
+        set(value) = prefs.edit().putString(KEY_UPDATE_SKIPPED, value.orEmpty()).apply()
+
     val nightMode: Int
         get() = when (themeMode) {
             THEME_LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
@@ -37,6 +50,9 @@ class AppPrefs(context: Context) {
         const val KEY_AMOLED = "amoled"
         const val KEY_DYNAMIC = "dynamic_color"
         const val KEY_FONT_SP = "editor_font_sp"
+        const val KEY_UPDATE_AUTO = "update_auto_check"
+        const val KEY_UPDATE_LAST_CHECK = "update_last_check"
+        const val KEY_UPDATE_SKIPPED = "update_skipped_version"
         const val THEME_SYSTEM = "system"
         const val THEME_LIGHT = "light"
         const val THEME_DARK = "dark"

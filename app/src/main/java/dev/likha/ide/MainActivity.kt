@@ -66,6 +66,11 @@ class MainActivity : BaseActivity() {
         bottomNav.selectedItemId = itemFor(currentTag)
         showTab(currentTag)
         handleJumpIntent(intent)
+        if (savedInstanceState == null) {
+            window.decorView.postDelayed({
+                if (!isFinishing && !isDestroyed) UpdatePrompt.autoCheck(this)
+            }, 1_600L)
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

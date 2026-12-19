@@ -17,13 +17,25 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        // Public community key for side-loaded release APKs. The same key is bundled for the
+        // on-device ApkBuilder, the CI release job, and the in-app updater, so release installs
+        // can upgrade each other. Use your own keystore for a Play Store or private build.
+        create("community") {
+            storeFile = file("src/main/assets/keystore/likha-community.p12")
+            storePassword = "likha-community"
+            keyAlias = "likha"
+            keyPassword = "likha-community"
+        }
+    }
+
     buildTypes {
         debug {
             isMinifyEnabled = false
         }
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("community")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -101,4 +113,5 @@ dependencies {
     implementation("com.google.zxing:core:3.5.3")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }

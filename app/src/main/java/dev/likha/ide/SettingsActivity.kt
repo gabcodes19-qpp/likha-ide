@@ -24,6 +24,7 @@ class SettingsActivity : BaseActivity() {
     private var bindingLanguage = false
     private var bindingTheme = false
     private var bindingSwitches = false
+    private var bindingUpdates = false
     private var reloading = false
 
     private val folderPicker = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
@@ -58,6 +59,7 @@ class SettingsActivity : BaseActivity() {
         wireFontSize()
         wireWorkspaceRoot()
         wireAbout()
+        wireUpdates()
     }
 
     private fun wireLanguage() {
@@ -201,6 +203,20 @@ class SettingsActivity : BaseActivity() {
             } catch (t: Throwable) {
                 Toast.makeText(this, R.string.settings_link_failed, Toast.LENGTH_SHORT).show()
             }
+        }
+    }
+
+    private fun wireUpdates() {
+        val auto = findViewById<MaterialSwitch>(R.id.switch_update_auto)
+        bindingUpdates = true
+        auto.isChecked = prefs.autoCheckUpdates
+        bindingUpdates = false
+        auto.setOnCheckedChangeListener { _, checked ->
+            if (bindingUpdates) return@setOnCheckedChangeListener
+            prefs.autoCheckUpdates = checked
+        }
+        findViewById<View>(R.id.btn_check_updates).setOnClickListener {
+            UpdatePrompt.checkNow(this)
         }
     }
 
