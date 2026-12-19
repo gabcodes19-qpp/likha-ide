@@ -1,8 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Likha" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/likha_primary</item>
+        <item name="colorOnPrimary">@color/likha_on_primary</item>
+        <item name="colorPrimaryContainer">@color/likha_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/likha_on_primary_container</item>
+        <item name="colorSecondary">@color/likha_secondary</item>
+        <item name="colorOnSecondary">@color/likha_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/likha_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/likha_on_secondary_container</item>
+        <item name="colorTertiary">@color/likha_tertiary</item>
+        <item name="colorOnTertiary">@color/likha_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/likha_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/likha_on_tertiary_container</item>
+        <item name="colorSurface">@color/likha_surface</item>
+        <item name="colorOnSurface">@color/likha_on_surface</item>
+        <item name="colorSurfaceVariant">@color/likha_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/likha_on_surface_variant</item>
+        <item name="colorOutline">@color/likha_outline</item>
+        <item name="colorError">@color/likha_error</item>
+        <item name="colorOnError">@color/likha_on_error</item>
+        <item name="android:windowBackground">@color/likha_surface</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">true</item>
     </style>
+
+    <style name="ThemeOverlay.Likha.Amoled" parent="">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorBackground">@android:color/black</item>
+        <item name="colorSurface">@android:color/black</item>
+        <item name="colorSurfaceDim">@android:color/black</item>
+        <item name="colorSurfaceBright">#FF16201D</item>
+        <item name="colorSurfaceContainerLowest">@android:color/black</item>
+        <item name="colorSurfaceContainerLow">#FF050908</item>
+        <item name="colorSurfaceContainer">#FF0A100E</item>
+        <item name="colorSurfaceContainerHigh">#FF101815</item>
+        <item name="colorSurfaceContainerHighest">#FF16201D</item>
+        <item name="colorSurfaceVariant">#FF1B2622</item>
+        <item name="colorOnSurface">#FFE6EFEB</item>
+        <item name="colorOnSurfaceVariant">#FFB8C9C2</item>
+        <item name="colorOutline">#FF7E9189</item>
+    </style>
+
+    <style name="Theme.Likha.Terminal" parent="Theme.Material3.DayNight.NoActionBar" />
 </resources>

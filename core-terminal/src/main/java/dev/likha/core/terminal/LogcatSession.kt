@@ -97,11 +97,11 @@ class LogcatSession(
     @Volatile
     private var generation: Int = 0
 
-    val isRunning: Boolean get() = process?.isAlive == true
+    val isRunning: Boolean get() = process?.let { isProcessAlive(it) } == true
 
     @Synchronized
     fun start() {
-        if (process?.isAlive == true) return
+        if (process?.let { isProcessAlive(it) } == true) return
         val builder = ProcessBuilder("/system/bin/logcat", "-v", "threadtime")
         builder.redirectErrorStream(true)
         val started = try {
@@ -193,5 +193,12 @@ class LogcatSession(
             val errorish = rawTail.filter { it.isNotBlank() && (it.contains("--") || it.contains("failed", true) || it.contains("denied", true) || it.contains("invalid", true)) }
             return errorish.takeLast(max)
         }
+    }
+
+    private fun isProcessAlive(target: Process): Boolean = try {
+        target.exitValue()
+        false
+    } catch (e: IllegalThreadStateException) {
+        true
     }
 }

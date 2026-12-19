@@ -107,11 +107,11 @@ class ShellSession(
     @Volatile
     private var generation: Int = 0
 
-    val isRunning: Boolean get() = process?.isAlive == true
+    val isRunning: Boolean get() = process?.let { isProcessAlive(it) } == true
 
     @Synchronized
     fun start() {
-        if (process?.isAlive == true) return
+        if (process?.let { isProcessAlive(it) } == true) return
         val dir = File(cwd).takeIf { it.isDirectory } ?: fallbackDir.takeIf { it.isDirectory } ?: File("/")
         val builder = ProcessBuilder("/system/bin/sh")
         builder.directory(dir)
@@ -196,5 +196,12 @@ class ShellSession(
     @Synchronized
     override fun close() {
         stop()
+    }
+
+    private fun isProcessAlive(target: Process): Boolean = try {
+        target.exitValue()
+        false
+    } catch (e: IllegalThreadStateException) {
+        true
     }
 }

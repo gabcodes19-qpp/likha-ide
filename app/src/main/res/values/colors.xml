@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Likha brand palette: mint brackets with an amber cursor, tuned for Material 3. -->
+    <color name="likha_primary">#006B57</color>
+    <color name="likha_on_primary">#FFFFFF</color>
+    <color name="likha_primary_container">#9EF2D9</color>
+    <color name="likha_on_primary_container">#002019</color>
+    <color name="likha_secondary">#4B635B</color>
+    <color name="likha_on_secondary">#FFFFFF</color>
+    <color name="likha_secondary_container">#CEE9DE</color>
+    <color name="likha_on_secondary_container">#082019</color>
+    <color name="likha_tertiary">#7C5700</color>
+    <color name="likha_on_tertiary">#FFFFFF</color>
+    <color name="likha_tertiary_container">#FFDEA6</color>
+    <color name="likha_on_tertiary_container">#271900</color>
+    <color name="likha_surface">#F5FBF8</color>
+    <color name="likha_on_surface">#171D1B</color>
+    <color name="likha_surface_variant">#DAE5DF</color>
+    <color name="likha_on_surface_variant">#3F4945</color>
+    <color name="likha_outline">#6F7974</color>
+    <color name="likha_error">#BA1A1A</color>
+    <color name="likha_on_error">#FFFFFF</color>
+    <color name="likha_terminal_bg">#0B1417</color>
+    <color name="likha_terminal_fg">#E3F1EA</color>
+    <color name="likha_terminal_dim">#8FA69C</color>
+</resources>
