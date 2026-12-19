@@ -104,10 +104,13 @@ object LayoutRenderer {
     }
 
     fun readTable(lua: LuaState, idx: Int): Table {
+        // Resolve negative indices before pushing anything: the table must stay addressable
+        // while iteration pushes key/value pairs (and recurses into nested tables).
+        val tableIndex = if (idx < 0) lua.getTop() + idx + 1 else idx
         val numeric = sortedMapOf<Long, Any?>()
         val attrs = LinkedHashMap<String, Any?>()
         lua.pushNil()
-        while (lua.next(idx) != 0) {
+        while (lua.next(tableIndex) != 0) {
             if (lua.isNumber(-2)) {
                 val k = lua.toInteger(-2)
                 numeric[k] = readValue(lua, -1)
@@ -261,9 +264,14 @@ object LayoutRenderer {
             }
             attrs["textStyle"]?.let {
                 val s = it.toString().lowercase()
-                var style = Typeface.NORMAL
-                if ("bold" in s) style = style or Typeface.BOLD
-                if ("italic" in s) style = style or Typeface.ITALIC
+                val bold = "bold" in s
+                val italic = "italic" in s
+                val style = when {
+                    bold && italic -> Typeface.BOLD_ITALIC
+                    bold -> Typeface.BOLD
+                    italic -> Typeface.ITALIC
+                    else -> Typeface.NORMAL
+                }
                 view.setTypeface(view.typeface, style)
             }
             attrs["gravity"]?.let { view.gravity = parseGravity(it) }
