@@ -720,11 +720,12 @@ public class LuaObject implements Serializable {
 			if (!isTable() && !isFunction())
 				throw new LuaException("Invalid Object. Must be Table or Function.");
 
-			if(isFunction() && implem.getMethods().length!=1)
+			if (isFunction() && implem.getMethods().length != 1) {
 				throw new LuaException("Invalid Object. Must be a interface Method of Function.");
-            if(isTable()&&getTable().isList()){
-	            throw new LuaException("Invalid Object. Must be Table is Not Array.");
-            }
+			}
+			if (isTable() && getTable().isList()) {
+				throw new LuaException("Invalid Object. Must be Table is Not Array.");
+			}
 			Class[] interfaces = new Class[]{implem};
 
 			InvocationHandler handler = new LuaInvocationHandler(this);
