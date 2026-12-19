@@ -80,6 +80,7 @@ object UpdateDialog {
             neutral.setOnClickListener {
                 UpdateInstaller.openRelease(activity, info)
             }
+            if (info.apkUrl == null) neutral.visibility = View.GONE
             negative.setOnClickListener { dialog.dismiss() }
             animateIn(content, listOf(positive, neutral, negative))
         }
@@ -180,7 +181,7 @@ object UpdateDialog {
                     out.append('\n')
                 }
                 trimmed.isBlank() -> {
-                    if (out.isNotEmpty() && !out.endsWith("\n\n")) out.append('\n')
+                    if (out.length > 0 && !out.endsWith("\n\n")) out.append('\n')
                 }
                 trimmed.startsWith("> ") -> {
                     val start = out.length
@@ -194,12 +195,12 @@ object UpdateDialog {
                 }
             }
         }
-        while (out.isNotEmpty() && out[out.length - 1] == '\n') out.delete(out.length - 1, out.length)
+        while (out.length > 0 && out[out.length - 1] == '\n') out.delete(out.length - 1, out.length)
         return out
     }
 
     private fun appendHeading(out: SpannableStringBuilder, text: String, scale: Float, color: Int) {
-        if (out.isNotEmpty() && !out.endsWith("\n")) out.append('\n')
+        if (out.length > 0 && !out.endsWith("\n")) out.append('\n')
         val start = out.length
         appendInline(out, stripLinks(text), color, color)
         out.setSpan(StyleSpan(Typeface.BOLD), start, out.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)

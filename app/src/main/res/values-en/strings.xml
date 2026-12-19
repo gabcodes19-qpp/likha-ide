@@ -229,7 +229,6 @@
     <string name="update_download_failed">Could not start the download. Try again.</string>
     <string name="update_no_apk">This release has no APK. Opening the release page.</string>
     <string name="update_open_failed">No browser to open the link</string>
-    <string name="update_skipped">Not reminding you about update %1$s. You can check again in Settings.</string>
     <string name="settings_updates">Updates</string>
     <string name="settings_updates_auto">Check for updates automatically</string>
     <string name="settings_updates_note">Powered by GitHub Releases. The release APK is used so updates install over the previous Likha build.</string>

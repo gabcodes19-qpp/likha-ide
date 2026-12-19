@@ -229,7 +229,6 @@
     <string name="update_download_failed">Hindi masimulan ang download. Subukan muli.</string>
     <string name="update_no_apk">Walang APK sa release na ito. Bubuksan ang release page.</string>
     <string name="update_open_failed">Walang browser na mabubuksan</string>
-    <string name="update_skipped">Huwag nang ipapaalala ang update %1$s. Puwede mong i-check muli sa Settings.</string>
     <string name="settings_updates">Mga update</string>
     <string name="settings_updates_auto">Awtomatikong mag-check ng update</string>
     <string name="settings_updates_note">Mula sa GitHub Releases. Ang release APK ang gamit para tuloy-tuloy ang pag-install sa ibabaw ng dating Likha.</string>

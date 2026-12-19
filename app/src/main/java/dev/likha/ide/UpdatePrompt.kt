@@ -41,18 +41,16 @@ object UpdatePrompt {
                 prefs.lastUpdateCheck = System.currentTimeMillis()
                 result.onSuccess { info ->
                     val newer = UpdateChecker.isNewer(info.version, BuildConfig.VERSION_NAME)
-                    when {
-                        newer && info.version == prefs.skippedUpdate -> {
-                            if (manual) {
-                                Toast.makeText(
-                                    activity,
-                                    activity.getString(R.string.update_skipped, info.version),
-                                    Toast.LENGTH_SHORT,
-                                ).show()
-                            }
+                    if (newer) {
+                        // Skip only silences automatic prompts; an explicit check always shows the sheet.
+                        if (manual) {
+                            if (info.version == prefs.skippedUpdate) prefs.skippedUpdate = ""
+                            UpdateDialog.show(activity, info)
+                        } else if (info.version != prefs.skippedUpdate) {
+                            UpdateDialog.show(activity, info)
                         }
-                        newer -> UpdateDialog.show(activity, info)
-                        manual -> Toast.makeText(
+                    } else if (manual) {
+                        Toast.makeText(
                             activity,
                             activity.getString(R.string.update_up_to_date, BuildConfig.VERSION_NAME),
                             Toast.LENGTH_SHORT,
