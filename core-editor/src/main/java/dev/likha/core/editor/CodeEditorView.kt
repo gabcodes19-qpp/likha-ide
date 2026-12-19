@@ -351,7 +351,7 @@ class CodeEditorView @JvmOverloads constructor(
                 canvas.clipRect(gutterWidth, 0f, width.toFloat(), height.toFloat())
                 val contentLeft = totalPaddingLeft - scrollX
                 val contentTop = extendedPaddingTop - scrollY
-                for (offset in pair) {
+                for (offset in listOf(pair.first, pair.second)) {
                     if (offset !in editable.indices) continue
                     val line = layout.getLineForOffset(offset)
                     val x = contentLeft + layout.getPrimaryHorizontal(offset)
