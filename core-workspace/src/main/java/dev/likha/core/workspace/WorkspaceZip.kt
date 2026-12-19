@@ -68,8 +68,12 @@ object WorkspaceZip {
                         raw == ".DS_Store" || raw.endsWith("/.DS_Store") ||
                         raw == "Thumbs.db" || raw.endsWith("/Thumbs.db")
                     if (!skip) {
-                        // Throws on traversal, absolute or malformed entry names.
-                        val norm = WorkspacePaths.normalize(raw)
+                        // Reject traversal, absolute or malformed entry names as a workspace error.
+                        val norm = try {
+                            WorkspacePaths.normalize(raw)
+                        } catch (e: WorkspacePaths.InvalidPathException) {
+                            throw WorkspaceException("Unsafe archive entry: ${e.message}", e)
+                        }
                         if (norm.isNotEmpty()) {
                             val data = readLimited(zis)
                             total += data.size
