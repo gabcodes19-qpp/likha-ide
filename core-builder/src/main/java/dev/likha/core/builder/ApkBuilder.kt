@@ -215,8 +215,8 @@ class ApkBuilder(private val context: Context) {
             ?: throw WorkspaceException("Community keystore has no signing key")
         val certificate = keyStore.getCertificate(KEY_ALIAS) as? X509Certificate
             ?: throw WorkspaceException("Community keystore has no certificate")
-        val signer = ApkSigner.SignerConfig.Builder("LIKHA", key, listOf(certificate)).build()
-        val signer = ApkSigner.Builder(listOf(signer))
+        val signerConfig = ApkSigner.SignerConfig.Builder("LIKHA", key, listOf(certificate)).build()
+        val apkSigner = ApkSigner.Builder(listOf(signerConfig))
             .setInputApk(unsignedApk)
             .setOutputApk(outputApk)
             .setV1SigningEnabled(true)
@@ -224,7 +224,7 @@ class ApkBuilder(private val context: Context) {
             .setV3SigningEnabled(true)
             .setMinSdkVersion(24)
             .build()
-        signer.sign()
+        apkSigner.sign()
     }
 }
 
