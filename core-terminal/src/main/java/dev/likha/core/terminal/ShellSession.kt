@@ -182,6 +182,18 @@ class ShellSession(
         }
     }
 
+    /** Writes raw terminal input (TAB, ESC, arrow keys, Ctrl-C) without a trailing newline. */
+    @Synchronized
+    fun sendInput(raw: String) {
+        val p = process ?: return
+        try {
+            p.outputStream.write(raw.toByteArray(Charsets.UTF_8))
+            p.outputStream.flush()
+        } catch (e: IOException) {
+            onOutput("Shell input failed: ${e.message}")
+        }
+    }
+
     @Synchronized
     fun stop() {
         val p = process ?: return

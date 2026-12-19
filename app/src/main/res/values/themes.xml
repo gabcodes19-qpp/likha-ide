@@ -43,4 +43,12 @@
     </style>
 
     <style name="Theme.Likha.Terminal" parent="Theme.Material3.DayNight.NoActionBar" />
+
+    <style name="LikhaCard">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+    </style>
 </resources>

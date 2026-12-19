@@ -39,6 +39,7 @@
     <string name="workspace_recents">Mga kamakailang proyekto</string>
     <string name="workspace_no_results">Walang tumugmang proyekto o file para sa “%1$s”.</string>
     <string name="workspace_file_match">File</string>
+    <string name="workspace_file_match_detail">File: %1$s</string>
     <string name="templates_label">Mga template</string>
     <string name="template_blank">Blank</string>
     <string name="template_material3">Material3</string>
@@ -87,6 +88,7 @@
     <string name="editor_action_snippets">Snippets</string>
     <string name="editor_action_preview">Preview</string>
     <string name="editor_action_project">Proyekto</string>
+    <string name="editor_action_close_preview">Isara ang preview</string>
     <string name="editor_find_hint">Hanapin</string>
     <string name="editor_replace_hint">Palitan ng</string>
     <string name="editor_find_prev">Nakaraan</string>
@@ -129,6 +131,7 @@
     <string name="build_success">%1$s · %2$s · %3$s</string>
     <string name="build_success_signed">Naka-sign gamit ang Likha community keystore</string>
     <string name="build_path_label">File</string>
+    <string name="build_detail">%1$s: %2$s\n%3$s\n%4$d na file · %5$d ms</string>
     <string name="build_install">I-install</string>
     <string name="build_share">Ibahagi</string>
     <string name="build_finished">Tapos</string>
@@ -143,6 +146,7 @@
     <string name="snapshots_restore_confirm">Ibalik ang %1$s? Mapapalitan ang kasalukuyang file ng proyekto.</string>
     <string name="snapshots_restore_failed">Hindi maibalik: %1$s</string>
     <string name="snapshots_reason">%1$s · %2$s</string>
+    <string name="snapshots_meta">%1$s · %2$s</string>
     <string name="terminal_mode_lua">Lua REPL</string>
     <string name="terminal_mode_shell">Shell</string>
     <string name="terminal_mode_logcat">Logcat</string>
@@ -255,4 +259,18 @@
     <string name="file_size_kb">%1$.1f KB</string>
     <string name="file_size_mb">%1$.2f MB</string>
     <string name="project_count">%1$d proyekto</string>
+    <string name="editor_open_failed">Hindi mabuksan ang %1$s: %2$s</string>
+    <string name="editor_preview_unsupported">Preview lang ang .lua at .aly na file.</string>
+    <string name="lint_unclosed_string">Hindi sarado ang string.</string>
+    <string name="lint_unclosed_delimiter">Hindi sarado ang “%1$s”.</string>
+    <string name="lint_unexpected_closer">Hindi inaasahang “%1$s”.</string>
+    <string name="lint_mismatch">Inaasahan ang “%1$s” pero “%2$s” ang nakita.</string>
+    <string name="lint_xml_error">Hindi valid ang XML: %1$s</string>
+    <string name="lint_json_invalid">Hindi valid ang JSON: %1$s</string>
+    <string name="editor_tab_dirty">• %1$s</string>
+    <string name="editor_status_line">%1$s · %2$s · L%3$d:%4$d</string>
+    <string name="terminal_shell_exit">Nag-exit ang shell na may code %1$d</string>
+    <string name="terminal_shell_failed">Nabigo ang shell: %1$s</string>
+    <string name="terminal_logcat_failed">Nabigo ang logcat: %1$s</string>
+    <string name="editor_preview_output_value">%1$s: %2$s</string>
 </resources>

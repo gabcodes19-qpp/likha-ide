@@ -39,6 +39,7 @@
     <string name="workspace_recents">Recent projects</string>
     <string name="workspace_no_results">No projects or files match “%1$s”.</string>
     <string name="workspace_file_match">File</string>
+    <string name="workspace_file_match_detail">File: %1$s</string>
     <string name="templates_label">Templates</string>
     <string name="template_blank">Blank</string>
     <string name="template_material3">Material3</string>
@@ -87,6 +88,7 @@
     <string name="editor_action_snippets">Snippets</string>
     <string name="editor_action_preview">Preview</string>
     <string name="editor_action_project">Project</string>
+    <string name="editor_action_close_preview">Close preview</string>
     <string name="editor_find_hint">Find</string>
     <string name="editor_replace_hint">Replace with</string>
     <string name="editor_find_prev">Previous</string>
@@ -129,6 +131,7 @@
     <string name="build_success">%1$s · %2$s · %3$s</string>
     <string name="build_success_signed">Signed with the Likha community keystore</string>
     <string name="build_path_label">File</string>
+    <string name="build_detail">%1$s: %2$s\n%3$s\n%4$d files · %5$d ms</string>
     <string name="build_install">Install</string>
     <string name="build_share">Share</string>
     <string name="build_finished">Done</string>
@@ -143,6 +146,7 @@
     <string name="snapshots_restore_confirm">Restore %1$s? Current project files will be replaced.</string>
     <string name="snapshots_restore_failed">Could not restore: %1$s</string>
     <string name="snapshots_reason">%1$s · %2$s</string>
+    <string name="snapshots_meta">%1$s · %2$s</string>
     <string name="terminal_mode_lua">Lua REPL</string>
     <string name="terminal_mode_shell">Shell</string>
     <string name="terminal_mode_logcat">Logcat</string>
@@ -255,4 +259,18 @@
     <string name="file_size_kb">%1$.1f KB</string>
     <string name="file_size_mb">%1$.2f MB</string>
     <string name="project_count">%1$d projects</string>
+    <string name="editor_open_failed">Could not open %1$s: %2$s</string>
+    <string name="editor_preview_unsupported">Preview only supports .lua and .aly files.</string>
+    <string name="lint_unclosed_string">Unterminated string.</string>
+    <string name="lint_unclosed_delimiter">Unclosed “%1$s”.</string>
+    <string name="lint_unexpected_closer">Unexpected “%1$s”.</string>
+    <string name="lint_mismatch">Expected “%1$s” but found “%2$s”.</string>
+    <string name="lint_xml_error">Invalid XML: %1$s</string>
+    <string name="lint_json_invalid">Invalid JSON: %1$s</string>
+    <string name="editor_tab_dirty">• %1$s</string>
+    <string name="editor_status_line">%1$s · %2$s · L%3$d:%4$d</string>
+    <string name="terminal_shell_exit">Shell exited with code %1$d</string>
+    <string name="terminal_shell_failed">Shell failed: %1$s</string>
+    <string name="terminal_logcat_failed">Logcat failed: %1$s</string>
+    <string name="editor_preview_output_value">%1$s: %2$s</string>
 </resources>
