@@ -73,6 +73,9 @@ class EditorFragment : Fragment() {
     private var io: ExecutorService? = null
     private var previewExecutor: ExecutorService? = null
 
+    /** Set when a file is requested while this fragment has no view yet (after recreation). */
+    private var pendingOpen: Pair<String, Int?>? = null
+
     @Volatile
     private var previewEngine: Lua53Engine? = null
 
@@ -131,6 +134,10 @@ class EditorFragment : Fragment() {
             loadCurrentDoc()
         }
         applyFontSize()
+        pendingOpen?.let { (path, line) ->
+            pendingOpen = null
+            openFile(path, line)
+        }
     }
 
     override fun onResume() {
@@ -144,8 +151,15 @@ class EditorFragment : Fragment() {
         mainHandler.removeCallbacksAndMessages(null)
         lintRunnable = null
         previewRunnable = null
-        editor.onTextChangedListener = null
-        editor.onSelectionChangedListener = null
+        // FragmentStateManager calls onDestroyView() even for hidden fragments whose view was
+        // never created (for example during an activity relaunch), so guard every lateinit here.
+        if (::editor.isInitialized) {
+            editor.onTextChangedListener = null
+            editor.onSelectionChangedListener = null
+        }
+        if (::editorTabs.isInitialized) {
+            editorTabs.clearOnTabSelectedListeners()
+        }
         previewEngine?.let { runCatching { it.close() } }
         previewEngine = null
         previewExecutor?.shutdownNow()
@@ -282,7 +296,7 @@ class EditorFragment : Fragment() {
     }
 
     private fun applyFontSize() {
-        if (view == null) return
+        if (view == null || !::editor.isInitialized) return
         editor.setFontSizeSp(AppPrefs(requireContext()).fontSp)
     }
 
@@ -294,6 +308,10 @@ class EditorFragment : Fragment() {
     /** Opens (or focuses) a workspace-relative file, optionally jumping to a 1-based line. */
     fun openFile(path: String, line: Int? = null) {
         val normalized = runCatching { WorkspacePaths.normalize(path) }.getOrNull() ?: return
+        if (view == null || io == null) {
+            pendingOpen = normalized to line
+            return
+        }
         val existing = docs.indexOfFirst { it.path == normalized }
         if (existing >= 0) {
             if (currentIndex != existing) {
