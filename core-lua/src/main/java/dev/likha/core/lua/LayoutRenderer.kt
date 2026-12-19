@@ -27,11 +27,11 @@ import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.progressindicator.CircularProgressIndicator
 import com.google.android.material.progressindicator.LinearProgressIndicator
-import com.google.android.material.radio.MaterialRadioButton
+import com.google.android.material.radiobutton.MaterialRadioButton
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
-import com.google.android.material.toolbar.MaterialToolbar
+import com.google.android.material.appbar.MaterialToolbar
 import com.luajava.LuaObject
 import com.luajava.LuaState
 import kotlin.math.roundToInt
@@ -66,15 +66,15 @@ object LayoutRenderer {
         "SwitchMaterial" to "com.google.android.material.switchmaterial.SwitchMaterial",
         "CheckBox" to "com.google.android.material.checkbox.MaterialCheckBox",
         "MaterialCheckBox" to "com.google.android.material.checkbox.MaterialCheckBox",
-        "RadioButton" to "com.google.android.material.radio.MaterialRadioButton",
+        "RadioButton" to "com.google.android.material.radiobutton.MaterialRadioButton",
         "ProgressBar" to "android.widget.ProgressBar",
         "CircularProgressIndicator" to "com.google.android.material.progressindicator.CircularProgressIndicator",
         "LinearProgressIndicator" to "com.google.android.material.progressindicator.LinearProgressIndicator",
         "SeekBar" to "android.widget.SeekBar",
         "MaterialCardView" to "com.google.android.material.card.MaterialCardView",
         "CardView" to "com.google.android.material.card.MaterialCardView",
-        "MaterialToolbar" to "com.google.android.material.toolbar.MaterialToolbar",
-        "Toolbar" to "com.google.android.material.toolbar.MaterialToolbar",
+        "MaterialToolbar" to "com.google.android.material.appbar.MaterialToolbar",
+        "Toolbar" to "com.google.android.material.appbar.MaterialToolbar",
         "RecyclerView" to "androidx.recyclerview.widget.RecyclerView",
         "FloatingActionButton" to "com.google.android.material.floatingactionbutton.FloatingActionButton",
         "Chip" to "com.google.android.material.chip.Chip",
@@ -219,7 +219,7 @@ object LayoutRenderer {
             }
         }
         attrs["contentDescription"]?.let { view.contentDescription = it.toString() }
-        attrs["elevation"]?.let { view.elevation = it.toDimension(density, dpForPlain = true) }
+        attrs["elevation"]?.let { view.elevation = it.toDimension(density) }
         attrs["minHeight"]?.let { view.minimumHeight = it.toDimension(density).toInt() }
         attrs["background"]?.let { setBackground(context, view, it, attrs["cornerRadius"], null) }
         attrs["backgroundColor"]?.let { setBackground(context, view, it, attrs["cornerRadius"], null) }

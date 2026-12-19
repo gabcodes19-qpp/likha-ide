@@ -278,7 +278,7 @@ class Lua53Engine(private val request: LuaEngineRequest) : LuaEngine {
 
 /** Small Lua-side conveniences that do not depend on the legacy AndroLua runtime. */
 object LuaPrelude {
-    const val SOURCE: String = """
+    val SOURCE: String = """
         -- Likha Lua 5.3 prelude. Keeps the language surface small and predictable.
         function class(name)
           return luajava.bindClass(name)
