@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="likhaBannerTitle likhaBannerDesc">
+  <title id="likhaBannerTitle">Likha — Lua, built on device.</title>
+  <desc id="likhaBannerDesc">Banner for Likha, a Material 3 Lua IDE for Android with an on-device APK builder, terminal, Tagalog and English UI, and a LAN MCP server for AI agents.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14363C"/>
+      <stop offset="0.52" stop-color="#0B171A"/>
+      <stop offset="1" stop-color="#060E11"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.14" cy="0.24" r="0.55">
+      <stop offset="0" stop-color="#5CE1B9" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#5CE1B9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.9" cy="0.86" r="0.5">
+      <stop offset="0" stop-color="#FFC857" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FFC857" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9BE7D2"/>
+      <stop offset="1" stop-color="#5CE1B9"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#9BE7D2" opacity="0.12"/>
+    </pattern>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9BE7D2" stop-opacity="0.42"/>
+      <stop offset="0.5" stop-color="#5CE1B9" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFC857" stop-opacity="0.34"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="8" y="8" width="1264" height="384" rx="38" fill="url(#bg)"/>
+  <rect x="8" y="8" width="1264" height="384" rx="38" fill="url(#dots)"/>
+  <rect x="8" y="8" width="1264" height="384" rx="38" fill="url(#glowA)"/>
+  <rect x="8" y="8" width="1264" height="384" rx="38" fill="url(#glowB)"/>
+  <rect x="8.5" y="8.5" width="1263" height="383" rx="37.5" fill="none" stroke="url(#frame)" stroke-width="1.5"/>
+
+  <!-- orbit line with node and sparks -->
+  <path d="M930 74 C1042 38 1180 58 1220 122 C1248 170 1224 228 1150 252" fill="none" stroke="#9BE7D2" stroke-opacity="0.34" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="1150" cy="252" r="7" fill="#FFC857"/>
+  <circle cx="1150" cy="252" r="2.6" fill="#0B1417"/>
+  <circle cx="1214" cy="111" r="3" fill="#5CE1B9" opacity="0.8"/>
+  <circle cx="1094" cy="52" r="2.4" fill="#FFC857" opacity="0.75"/>
+  <circle cx="1184" cy="318" r="2.6" fill="#5CE1B9" opacity="0.55"/>
+
+  <!-- logo tile -->
+  <g transform="translate(62 86)">
+    <rect width="224" height="224" rx="54" fill="#0C1C20" stroke="#2D4F50" stroke-width="2"/>
+    <circle cx="112" cy="110" r="94" fill="url(#glowA)"/>
+    <g transform="translate(112 112) scale(1.62) translate(-54 -53)">
+      <path d="M25 66 C21 45 34 25 54 23 C70 21 80 32 82.5 45" fill="none" stroke="#9BE7D2" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="82.5" cy="45" r="3.7" fill="#FFC857"/>
+      <circle cx="82.5" cy="45" r="1.5" fill="#0B1417"/>
+      <path d="M41 36 L27 53 L41 70 M67 36 L81 53 L67 70" fill="none" stroke="url(#mint)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="48.5" y="43.5" width="11" height="21" rx="2.4" fill="#FFC857"/>
+      <path d="M46 80 H62" fill="none" stroke="#FFC857" stroke-width="3.6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- wordmark and copy -->
+  <g font-family="Inter, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif">
+    <text x="326" y="176" font-size="108" font-weight="800" letter-spacing="-2.5" fill="#F2FBF7">Likha</text>
+    <text x="330" y="222" font-size="31" font-weight="600" fill="#9BE7D2">Lua, built on device.</text>
+    <text x="330" y="262" font-size="18.5" font-weight="500" fill="#C7D6D0">Material 3 Lua IDE · On-device APK builder · Terminal · LAN MCP for AI agents</text>
+
+    <g font-size="16" font-weight="600" fill="#9BE7D2" text-anchor="middle">
+      <rect x="330" y="292" width="128" height="42" rx="21" fill="#10272B" stroke="#2F5555" stroke-width="1.4"/>
+      <text x="394" y="319">Lua 5.3.3</text>
+
+      <rect x="470" y="292" width="138" height="42" rx="21" fill="#10272B" stroke="#2F5555" stroke-width="1.4"/>
+      <text x="539" y="319">Android 7+</text>
+
+      <rect x="620" y="292" width="222" height="42" rx="21" fill="#10272B" stroke="#2F5555" stroke-width="1.4"/>
+      <text x="731" y="319">MCP Streamable HTTP</text>
+
+      <rect x="854" y="292" width="168" height="42" rx="21" fill="#10272B" stroke="#2F5555" stroke-width="1.4"/>
+      <text x="938" y="319">Tagalog / English</text>
+
+      <rect x="1034" y="292" width="160" height="42" rx="21" fill="#10272B" stroke="#4A4325" stroke-width="1.4"/>
+      <text x="1114" y="319" fill="#FFC857">MIT · Open source</text>
+    </g>
+  </g>
+</svg>
