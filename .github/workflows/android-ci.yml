@@ -27,21 +27,21 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           cache-read-only: false
 
       - name: Cache Android SDK, NDK and CMake
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             /usr/local/lib/android/sdk/platforms/android-35
@@ -66,6 +66,21 @@ jobs:
           chmod +x ./gradlew
           ./gradlew --version
 
+      - name: Read app version
+        id: version
+        run: |
+          VERSION_NAME="$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -n 1)"
+          echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "Likha version: $VERSION_NAME"
+
+      - name: Verify tag matches app version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          if [ "v${{ steps.version.outputs.name }}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match app versionName ${{ steps.version.outputs.name }}" >&2
+            exit 1
+          fi
+
       - name: Lint debug
         run: ./gradlew lintDebug --stacktrace --no-daemon
 
@@ -75,9 +90,13 @@ jobs:
       - name: Assemble debug APK
         run: ./gradlew assembleDebug --stacktrace --no-daemon
 
+      - name: Assemble signed release APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: ./gradlew :app:assembleRelease --stacktrace --no-daemon
+
       - name: Upload debug APK
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-debug-apk
           path: |
@@ -86,9 +105,20 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+      - name: Upload release APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-release-apk
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/apk/release/output-metadata.json
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Upload reports and logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ci-reports
           path: |
@@ -106,14 +136,69 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Download built APK
-        uses: actions/download-artifact@v4
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download release APK
+        uses: actions/download-artifact@v8
+        with:
+          name: app-release-apk
+          path: artifacts/release
+
+      - name: Download debug APK
+        uses: actions/download-artifact@v8
         with:
           name: app-debug-apk
-          path: release-apk
+          path: artifacts/debug
 
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+      - name: Collect release assets
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          RELEASE_APK="$(find artifacts/release -name '*.apk' -type f | head -n 1)"
+          DEBUG_APK="$(find artifacts/debug -name '*.apk' -type f | head -n 1)"
+          test -n "$RELEASE_APK"
+          test -n "$DEBUG_APK"
+          cp "$RELEASE_APK" "dist/Likha-${GITHUB_REF_NAME}.apk"
+          cp "$DEBUG_APK" "dist/Likha-${GITHUB_REF_NAME}-debug.apk"
+          (cd dist && sha256sum *.apk | tee SHA256SUMS.txt)
+          {
+            echo "## Release assets"
+            echo '```'
+            cat dist/SHA256SUMS.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Pick release notes
+        id: notes
+        run: |
+          NOTES="docs/release-notes/${GITHUB_REF_NAME}.md"
+          if [ -f "$NOTES" ]; then
+            echo "path=$NOTES" >> "$GITHUB_OUTPUT"
+            echo "curated=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=" >> "$GITHUB_OUTPUT"
+            echo "curated=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create GitHub Release (curated notes)
+        if: steps.notes.outputs.curated == 'true'
+        uses: softprops/action-gh-release@v3
         with:
+          name: Likha ${{ github.ref_name }}
+          body_path: ${{ steps.notes.outputs.path }}
+          files: |
+            dist/*.apk
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+
+      - name: Create GitHub Release (generated notes)
+        if: steps.notes.outputs.curated != 'true'
+        uses: softprops/action-gh-release@v3
+        with:
+          name: Likha ${{ github.ref_name }}
           generate_release_notes: true
-          files: release-apk/**/*.apk
+          files: |
+            dist/*.apk
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true

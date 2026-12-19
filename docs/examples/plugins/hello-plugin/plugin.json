@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "apiVersion": 1,
+  "id": "hello-plugin",
+  "name": "Hello Plugin",
+  "version": "1.0.0",
+  "description": "Minimal Likha plugin manifest example with one snippet, one command and one MCP tool contribution.",
+  "author": "Likha community",
+  "entry": "plugin.lua",
+  "contributes": {
+    "snippets": ["toast-demo"],
+    "commands": ["hello.say"],
+    "mcpTools": ["hello_status"]
+  }
+}

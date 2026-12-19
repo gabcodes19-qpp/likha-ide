@@ -16,13 +16,22 @@ android {
         versionName = "1.0.0"
     }
 
+    signingConfigs {
+        create("community") {
+            storeFile = rootProject.file("app/src/main/assets/keystore/likha-community.p12")
+            storePassword = "likha-community"
+            keyAlias = "likha"
+            keyPassword = "likha-community"
+        }
+    }
+
     buildTypes {
         debug {
             isMinifyEnabled = false
         }
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("community")
         }
     }
 
