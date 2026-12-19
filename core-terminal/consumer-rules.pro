@@ -1,0 +1,1 @@
+-keep class dev.likha.core.terminal.** { *; }

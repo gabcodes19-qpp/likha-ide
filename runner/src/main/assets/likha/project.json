@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "sample",
+  "name": "Likha Runner Sample",
+  "package": "dev.likha.runner.sample",
+  "version": "1.0.0",
+  "entry": "main.lua",
+  "template": "Blank"
+}

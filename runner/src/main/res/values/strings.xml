@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Likha Runner</string>
+    <string name="runner_loading_title">Likha Runner</string>
+    <string name="runner_loading_body">Inihahanda ang proyekto…</string>
+    <string name="runner_error_title">Hindi tumakbo ang proyekto</string>
+    <string name="runner_lua_error_title">May error sa Lua</string>
+    <string name="runner_error_unknown">Hindi kilalang error.</string>
+    <string name="runner_missing_entry">Nawawala ang entry file: %1$s</string>
+    <string name="runner_no_view">Tumakbo ang %1$s pero walang UI na naitalaga. Gamitin ang setContentView{...} o setCanvas{...}.\n\n%2$s</string>
+</resources>

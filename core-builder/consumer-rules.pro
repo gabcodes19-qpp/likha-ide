@@ -1,0 +1,3 @@
+-keep class dev.likha.core.builder.** { *; }
+-keep class com.android.apksig.** { *; }
+-dontwarn com.android.apksig.**

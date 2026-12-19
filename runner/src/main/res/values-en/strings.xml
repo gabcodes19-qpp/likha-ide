@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Likha Runner</string>
+    <string name="runner_loading_title" translatable="false">Likha Runner</string>
+    <string name="runner_loading_body">Preparing the project…</string>
+    <string name="runner_error_title">The project could not run</string>
+    <string name="runner_lua_error_title">Lua error</string>
+    <string name="runner_error_unknown">Unknown error.</string>
+    <string name="runner_missing_entry">Entry file is missing: %1$s</string>
+    <string name="runner_no_view">%1$s ran but did not set a UI. Use setContentView{...} or setCanvas{...}.\n\n%2$s</string>
+</resources>

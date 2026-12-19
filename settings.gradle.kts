@@ -16,4 +16,10 @@ dependencyResolutionManagement {
 
 rootProject.name = "Likha"
 include(":core-lua")
+include(":core-editor")
+include(":core-terminal")
+include(":core-workspace")
+include(":core-builder")
+include(":core-mcp")
 include(":app")
+include(":runner")

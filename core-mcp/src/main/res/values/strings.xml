@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mcp_channel_name">Likha MCP server</string>
+    <string name="mcp_channel_desc">Tumatakbo ang lokal na MCP server habang naka-on</string>
+    <string name="mcp_notif_title">Naka-on ang Likha MCP server</string>
+    <string name="mcp_notif_loading">Sinisimulan ang server…</string>
+    <string name="mcp_notif_error">Hindi masimulan: %1$s</string>
+    <string name="mcp_notif_text">%1$s · %2$s</string>
+    <string name="mcp_notif_bigtext">Nakikinig sa %1$s\nMode: %2$s\nBuksan ang Likha › AI/MCP para sa token at QR.</string>
+    <string name="mcp_notif_stop">Itigil</string>
+    <string name="mcp_mode_read_only">Read-only</string>
+    <string name="mcp_mode_read_write">Read + write</string>
+    <string name="mcp_mode_full">Read + write + exec</string>
+</resources>

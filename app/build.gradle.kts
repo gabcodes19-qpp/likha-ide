@@ -14,12 +14,20 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+        debug {
+            isMinifyEnabled = false
+        }
         release {
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 
@@ -32,12 +40,65 @@ android {
     }
     buildFeatures {
         buildConfig = true
+        viewBinding = true
     }
+    packaging {
+        resources {
+            excludes += setOf("META-INF/LICENSE*", "META-INF/NOTICE*", "META-INF/DEPENDENCIES")
+        }
+    }
+    lint {
+        abortOnError = true
+        checkReleaseBuilds = false
+    }
+}
+
+// Copies the standalone runner APK into the IDE's assets so the on-device builder can
+// clone, inject a project and re-sign it without needing an SDK on the phone.
+val runnerAssetsDir = layout.buildDirectory.dir("generated/runnerAssets")
+val bundleRunnerApk by tasks.registering {
+    group = "build"
+    description = "Bundles the prebuilt Likha Runner APK as an app asset"
+    dependsOn(":runner:assembleDebug")
+    val runnerApk = rootProject.layout.projectDirectory.file("runner/build/outputs/apk/debug/runner-debug.apk")
+    val outputDir = runnerAssetsDir
+    inputs.file(runnerApk)
+    outputs.dir(outputDir)
+    doLast {
+        val dest = outputDir.get().asFile.resolve("runner")
+        dest.mkdirs()
+        copy {
+            from(runnerApk.asFile)
+            into(dest)
+            rename { "likha-runner.apk" }
+        }
+    }
+}
+android.sourceSets.getByName("main").assets.srcDir(runnerAssetsDir)
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
+    dependsOn(bundleRunnerApk)
+}
+tasks.named("preBuild") {
+    dependsOn(bundleRunnerApk)
 }
 
 dependencies {
     implementation(project(":core-lua"))
+    implementation(project(":core-editor"))
+    implementation(project(":core-terminal"))
+    implementation(project(":core-workspace"))
+    implementation(project(":core-builder"))
+    implementation(project(":core-mcp"))
+
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.activity:activity-ktx:1.10.0")
+    implementation("androidx.fragment:fragment-ktx:1.8.5")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation("androidx.documentfile:documentfile:1.0.1")
+    implementation("com.google.zxing:core:3.5.3")
+
+    testImplementation("junit:junit:4.13.2")
 }

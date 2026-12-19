@@ -38,6 +38,10 @@ class Lua53Engine(private val request: LuaEngineRequest) : LuaEngine {
         state = lua
         installPrint(lua)
         installPrelude(lua)
+        if (context is android.app.Activity) {
+            lua.pushJavaObject(context)
+            lua.setGlobal("activity")
+        }
         if (request.installLayoutBridge) installLayoutBridge(lua)
     }
 
@@ -122,6 +126,60 @@ class Lua53Engine(private val request: LuaEngineRequest) : LuaEngine {
             }
         }
         captureView.register("__likha_capture")
+
+        val setContentView = object : JavaFunction(lua) {
+            override fun execute(): Int {
+                if (ctx == null) throw LuaException("setContentView needs an Android Context")
+                capturedView = when {
+                    lua.isTable(1) -> {
+                        val table = LayoutRenderer.readTable(lua, 1)
+                        LayoutRenderer.render(ctx, table, null)
+                    }
+                    lua.isObject(1) -> (lua.getObjectFromUserdata(1) as? android.view.View)
+                        ?: throw LuaException("setContentView expects a layout table or View")
+                    else -> throw LuaException("setContentView expects a layout table or View")
+                }
+                return 0
+            }
+        }
+        setContentView.register("setContentView")
+
+        val setCanvas = object : JavaFunction(lua) {
+            override fun execute(): Int {
+                if (ctx == null) throw LuaException("setCanvas needs an Android Context")
+                if (!lua.isTable(1)) throw LuaException("setCanvas expects an options table")
+                val attrs = LayoutRenderer.readTable(lua, 1).attributes
+                val canvasView = LikhaCanvasView(ctx).apply {
+                    title = attrs["title"]?.toString() ?: title
+                    subtitle = attrs["subtitle"]?.toString() ?: subtitle
+                    attrs["accent"]?.let { LayoutRenderer.parseColor(it)?.let { c -> accentColor = c } }
+                    attrs["secondary"]?.let { LayoutRenderer.parseColor(it)?.let { c -> secondaryColor = c } }
+                    attrs["animate"]?.let { value ->
+                        animate = when (value) {
+                            is Boolean -> value
+                            is Number -> value.toInt() != 0
+                            else -> value.toString().lowercase() !in setOf("false", "0", "no")
+                        }
+                    }
+                }
+                capturedView = canvasView
+                lua.pushJavaObject(canvasView)
+                return 1
+            }
+        }
+        setCanvas.register("setCanvas")
+    }
+
+    /** Evaluates a script that may call setContentView/setCanvas/loadlayout and exposes its View. */
+    fun evalScript(code: String, chunkName: String = "@main.lua"): LuaResult {
+        capturedView = null
+        return eval(code, chunkName)
+    }
+
+    fun takeCapturedView(): android.view.View? {
+        val view = capturedView
+        capturedView = null
+        return view
     }
 
     /** Evaluates a Lua layout chunk that calls loadlayout and returns the captured root View. */

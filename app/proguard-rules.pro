@@ -1,0 +1,7 @@
+-keep class dev.likha.** { *; }
+-keep class com.luajava.** { *; }
+-keep class com.android.apksig.** { *; }
+-dontwarn com.android.apksig.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**

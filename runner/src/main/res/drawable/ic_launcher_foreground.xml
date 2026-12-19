@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Orbit arc and connected AI node -->
+    <path
+        android:pathData="M25,66 C21,45 34,25 54,23 C70,21 80,32 82.5,45"
+        android:strokeColor="#9BE7D2"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M78.8,45 A3.7,3.7 0,1 1,86.2 45 A3.7,3.7 0,1 1,78.8 45"
+        android:fillColor="#FFC857" />
+    <path
+        android:pathData="M81,45 A1.5,1.5 0,1 1,84 45 A1.5,1.5 0,1 1,81 45"
+        android:fillColor="#0B1417" />
+    <!-- Code brackets -->
+    <path
+        android:pathData="M41,36 L27,53 L41,70 M67,36 L81,53 L67,70"
+        android:strokeColor="#5CE1B9"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Terminal cursor block and underscore -->
+    <path
+        android:pathData="M50.9,43.5 H57.1 A2.4,2.4 0,0 1,59.5 45.9 V62.1 A2.4,2.4 0,0 1,57.1 64.5 H50.9 A2.4,2.4 0,0 1,48.5 62.1 V45.9 A2.4,2.4 0,0 1,50.9 43.5 Z"
+        android:fillColor="#FFC857" />
+    <path
+        android:pathData="M46,80 H62"
+        android:strokeColor="#FFC857"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round" />
+</vector>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mcp_channel_name">Likha MCP server</string>
+    <string name="mcp_channel_desc">Keeps the local MCP server running while switched on</string>
+    <string name="mcp_notif_title">Likha MCP server is on</string>
+    <string name="mcp_notif_loading">Starting the server…</string>
+    <string name="mcp_notif_error">Could not start: %1$s</string>
+    <string name="mcp_notif_text">%1$s · %2$s</string>
+    <string name="mcp_notif_bigtext">Listening on %1$s\nMode: %2$s\nOpen Likha › AI/MCP for the token and QR code.</string>
+    <string name="mcp_notif_stop">Stop</string>
+    <string name="mcp_mode_read_only">Read-only</string>
+    <string name="mcp_mode_read_write">Read + write</string>
+    <string name="mcp_mode_full">Read + write + exec</string>
+</resources>
