@@ -387,6 +387,7 @@ class McpToolRouter(
             .put("ok", true)
             .put("projectId", project.id)
             .put("package", result.packageName)
+            .put("projectPackage", result.projectPackageName)
             .put("version", result.versionName)
             .put("workspacePath", result.workspacePath ?: JSONObject.NULL)
             .put("sizeBytes", result.sizeBytes)

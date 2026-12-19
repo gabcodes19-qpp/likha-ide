@@ -35,7 +35,10 @@ class ApkBuilder(private val context: Context) {
         val apkFile: File,
         val workspacePath: String?,
         val sizeBytes: Long,
+        /** Application id of the installed APK (the bundled runner host). */
         val packageName: String,
+        /** Package name recorded in project.json for future native builds/export. */
+        val projectPackageName: String,
         val versionName: String,
         val fileCount: Int,
         val durationMs: Long,
@@ -43,6 +46,7 @@ class ApkBuilder(private val context: Context) {
     )
 
     companion object {
+        const val HOST_PACKAGE = "dev.likha.runner"
         const val RUNNER_ASSET = "runner/likha-runner.apk"
         const val KEYSTORE_ASSET = "keystore/likha-community.p12"
         const val KEY_ALIAS = "likha"
@@ -144,7 +148,8 @@ class ApkBuilder(private val context: Context) {
                 apkFile = signedApk,
                 workspacePath = savedPath,
                 sizeBytes = signedApk.length(),
-                packageName = project.packageName,
+                packageName = HOST_PACKAGE,
+                projectPackageName = project.packageName,
                 versionName = project.version,
                 fileCount = fileCount,
                 durationMs = System.currentTimeMillis() - started,
