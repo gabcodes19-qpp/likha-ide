@@ -1,0 +1,2 @@
+-keep class com.luajava.** { *; }
+-keep class dev.likha.core.lua.** { *; }
