@@ -156,7 +156,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/terminal_reset"
             android:src="@drawable/ic_refresh"
-            android:tint="?attr/colorOnSurfaceVariant" />
+            app:tint="?attr/colorOnSurfaceVariant" />
 
         <ImageButton
             android:id="@+id/btn_terminal_send"
@@ -165,7 +165,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/terminal_send"
             android:src="@drawable/ic_send"
-            android:tint="?attr/colorPrimary" />
+            app:tint="?attr/colorPrimary" />
     </LinearLayout>
 
     <HorizontalScrollView

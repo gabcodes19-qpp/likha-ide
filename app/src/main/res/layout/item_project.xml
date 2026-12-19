@@ -47,6 +47,6 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/project_menu"
             android:src="@drawable/ic_more"
-            android:tint="?attr/colorOnSurfaceVariant" />
+            app:tint="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
