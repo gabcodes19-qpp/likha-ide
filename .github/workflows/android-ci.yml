@@ -94,6 +94,18 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         run: ./gradlew :app:assembleRelease --stacktrace --no-daemon
 
+      - name: Verify release APK signature
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          set -euo pipefail
+          APK="$(find app/build/outputs/apk/release -name '*.apk' -type f | head -n 1)"
+          test -n "$APK"
+          mkdir -p app/build/outputs/logs
+          REPORT="app/build/outputs/logs/apksigner-report.txt"
+          "$ANDROID_SDK_ROOT/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK" | tee "$REPORT"
+          # Must be the public Likha community key, so in-app updates can install over older releases.
+          grep -qi "A50ABF35CAADE3F1E92FB43194FE7687B54328A939D2E71E1BD45A33F5EA9ADB" "$REPORT"
+
       - name: Upload debug APK
         if: always()
         uses: actions/upload-artifact@v7
@@ -187,6 +199,7 @@ jobs:
         with:
           name: Likha ${{ github.ref_name }}
           body_path: ${{ steps.notes.outputs.path }}
+          make_latest: true
           files: |
             dist/*.apk
             dist/SHA256SUMS.txt
@@ -198,6 +211,7 @@ jobs:
         with:
           name: Likha ${{ github.ref_name }}
           generate_release_notes: true
+          make_latest: true
           files: |
             dist/*.apk
             dist/SHA256SUMS.txt
