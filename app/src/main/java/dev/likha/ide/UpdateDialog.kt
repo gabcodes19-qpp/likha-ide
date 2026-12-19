@@ -154,7 +154,7 @@ object UpdateDialog {
                 continue
             }
             if (inCode) {
-                appendInline(out, trimmed, codeColor, monospace = true)
+                appendInline(out, trimmed, codeColor, codeColor, monospace = true)
                 out.append('\n')
                 continue
             }
